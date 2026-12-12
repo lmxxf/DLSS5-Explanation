@@ -8,11 +8,19 @@ h1{font:clamp(28px,3vw,51px) SimSun,"Noto Serif CJK SC",serif;margin:0 0 9px;let
 #route button.active,#play{color:#20332c;background:#f5d9a4}#route button.active{background:#fff2d820;color:#ffdfa3}#route small{font:italic 13px Georgia;color:#efca87}#route #play{padding:0;width:40px}#hint{font-size:12px;letter-spacing:.14em;text-shadow:0 1px 5px black;color:#fff6dd}aside{top:45%;left:auto;flex-direction:column;gap:10px;font:12px Georgia;letter-spacing:2px;text-shadow:0 1px 3px #0008}#scale{height:108px;width:10px;background:repeating-linear-gradient(#fff9dfab 0 1px,transparent 1px 9px);position:relative}#mark{position:absolute;background:#ffde94;height:2px;width:24px;right:0}#error{position:fixed;top:45%;text-align:center;width:100%}
 @media(max-width:760px){.bar button{padding:0 9px;font-size:12px;gap:4px}#route small,.sub,aside{display:none}#route{max-width:98vw}#route button{padding:0 clamp(4px,1.6vw,9px)}#route #play{width:32px;height:32px}.title{gap:8px}h1{font-size:24px;margin:0}.seal{font-size:12px;letter-spacing:2px}.bar b{margin:0 1px}#hint{font-size:10px;letter-spacing:0}header{top:3vh}footer{bottom:4vh}.bar button{height:34px}header span.label{display:none}}
 @media(max-width:380px){#route button{padding:0 4px;font-size:11px}.title h1{font-size:20px}header .bar button{padding:0 6px}}
+#pins,#mapNote{display:none}#guide{position:fixed;left:4vw;top:calc(5vh + 88px);color:#fff2cb;border:1px solid #efdaac85;background:#172722ce;padding:9px 17px;border-radius:26px;font-size:13px}
+.mapping #pins,.mapping #mapNote{display:block}.mapping aside,.mapping footer,.mapping #light,.mapping header b:first-of-type{display:none}
+.mapping #view{pointer-events:none}.mapping #pins{position:fixed;inset:0;pointer-events:none}
+#pins button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);font:13px serif;letter-spacing:.04em;border-radius:4px;color:#ffe8ba;padding:5px 8px;background:#17241fe8;border:1px solid #d9b26996}
+#pins button:hover{background:#873c28}
+#mapNote{position:fixed;left:50%;bottom:5%;transform:translateX(-50%);font:14px serif;letter-spacing:.14em;white-space:nowrap;color:#f5e2bd}
+@media(max-width:760px){#guide{top:calc(3vh + 59px);padding:6px 10px;font:12px serif}#pins button{font-size:10px;padding:2px;letter-spacing:0}#pins button:nth-child(5),#pins button:nth-child(7),#pins button:nth-child(10),#pins button:nth-child(12){display:none}#mapNote{font-size:11px;letter-spacing:0}}
 </style>
 <canvas id="view"></canvas><div class="shade"></div>
 <header><div class="title"><div class="seal">飞栈</div><div><h1>麦积山石窟</h1><div class="sub">MAIJISHAN &nbsp; / &nbsp; TIANSHUI · GANSU</div></div></div>
 <div class="bar"><button id="light" aria-label="切换天光"></button><b></b><button id="sound" aria-label="环境音"></button><b></b><button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></header>
+<div id="pins"></div><div id="mapNote">西崖　←　两崖展开 · 点窟名切换景位　→　东崖</div><button id="guide">导览展开</button>
 <aside><span id="meter"></span><div id="scale"><div id="mark"></div></div><span>相对高度</span></aside>
 <footer><div id="hint"></div><div id="route" class="bar"><button id="play" aria-label="播放或暂停飞行"></button><b></b></div></footer>
 <div id="error"></div>
-<script src="three.min.js"></script><script src="world.js"></script><script src="tour.js"></script></html>
+<script src="three.min.js"></script><script src="world.js"></script><script src="tour.js"></script><script src="guide.js"></script></html>
