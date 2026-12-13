@@ -15,6 +15,15 @@ h1{font:clamp(28px,3vw,51px) SimSun,"Noto Serif CJK SC",serif;margin:0 0 9px;let
 #pins button:hover{background:#873c28}
 #mapNote{position:fixed;left:50%;bottom:5%;transform:translateX(-50%);font:14px serif;letter-spacing:.14em;white-space:nowrap;color:#f5e2bd}
 @media(max-width:760px){#guide{top:calc(3vh + 59px);padding:6px 10px;font:12px serif}#pins button{font-size:10px;padding:2px;letter-spacing:0}#pins button:nth-child(5),#pins button:nth-child(7),#pins button:nth-child(10),#pins button:nth-child(12){display:none}#mapNote{font-size:11px;letter-spacing:0}}
+.shade{background:linear-gradient(#101e2c66,transparent 17%,transparent 70%,#061522b0),radial-gradient(ellipse at 50% 43%,transparent 51%,#12212d35)}
+.title{text-shadow:0 1px 6px #17202785,0 2px 24px #15253388}
+.bar,#guide{background:#0c1c27b8;backdrop-filter:blur(18px);border:1px solid #fff1c24d}
+#guide{display:flex;align-items:center;gap:8px;letter-spacing:.12em}
+#guide:before{content:"";width:14px;height:14px;background:linear-gradient(90deg,#ecd7ad 28%,transparent 28% 36%,#ecd7ad 36% 64%,transparent 64% 72%,#ecd7ad 72%);clip-path:polygon(0 17%,33% 0,67% 17%,100% 0,100% 83%,67% 100%,33% 83%,0 100%)}
+#guide:hover{background:#203744dc}
+#route button.active{background:#eed7ae26;box-shadow:inset 0 0 0 1px #efcb8d4a}
+#route #play{background:#f8da9d;color:#233541}
+@media(min-width:761px){#route .stop{font:16px SimSun,"Noto Serif CJK SC",serif;letter-spacing:.13em}#route{padding:7px}#hint{font-size:11px;letter-spacing:.19em}#scale{height:128px}.sub{font-size:10px;letter-spacing:.27em}}
 </style>
 <canvas id="view"></canvas><div class="shade"></div>
 <header><div class="title"><div class="seal">飞栈</div><div><h1>麦积山石窟</h1><div class="sub">MAIJISHAN &nbsp; / &nbsp; TIANSHUI · GANSU</div></div></div>

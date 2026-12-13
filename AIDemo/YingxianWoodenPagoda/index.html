@@ -8,16 +8,16 @@
   :root {
     --bg-deep: #071120;
     --bg-mid: #0d1e36;
-    --grid-line: rgba(56, 189, 248, 0.08);
-    --grid-major: rgba(56, 189, 248, 0.16);
+    --grid-line: rgba(139, 196, 182, 0.08);
+    --grid-major: rgba(139, 196, 182, 0.16);
     --panel: rgba(8, 20, 38, 0.88);
-    --border: rgba(56, 189, 248, 0.35);
-    --gold: #f59e0b;
-    --gold-bright: #fde047;
-    --wood-light: #d99b52;
+    --border: rgba(139, 196, 182, 0.35);
+    --gold: #b9783c;
+    --gold-bright: #edc681;
+    --wood-light: #ba6943;
     --wood-mid: #b07232;
     --wood-dark: #78471a;
-    --cyan: #38bdf8;
+    --cyan: #8fcabd;
     --emerald: #10b981;
     --cinnabar: #ef4444;
     --text: #f1f5f9;
@@ -94,12 +94,12 @@
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 5px;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.38);
+    background: rgba(139, 196, 182, 0.12);
+    border: 1px solid rgba(139, 196, 182, 0.38);
     transition: all 0.18s;
   }
   .back-btn:hover {
-    background: rgba(56, 189, 248, 0.28);
+    background: rgba(139, 196, 182, 0.28);
     color: #fff;
   }
   .main-title {
@@ -107,7 +107,7 @@
     font-weight: 900;
     letter-spacing: 0.8px;
     color: #ffffff;
-    text-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+    text-shadow: 0 0 16px rgba(139, 196, 182, 0.35);
   }
   .sub-en {
     font-family: var(--mono);
@@ -141,13 +141,13 @@
   }
   .spec-pill {
     background: rgba(11, 27, 49, 0.86);
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    border: 1px solid rgba(139, 196, 182, 0.35);
     border-left: 3px solid var(--cyan);
     padding: 6px 11px;
     border-radius: 6px;
     font-size: 12px;
     font-weight: 700;
-    color: #e2e8f0;
+    color: #c1b7a1;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -161,7 +161,7 @@
 
   .wireframe-card {
     background: rgba(7, 18, 34, 0.88);
-    border: 1px solid rgba(56, 189, 248, 0.32);
+    border: 1px solid rgba(139, 196, 182, 0.32);
     border-radius: 10px;
     padding: 8px;
     display: flex;
@@ -233,11 +233,11 @@
     border-radius: 6px;
     background: #06101e;
     display: block;
-    border: 1px solid rgba(56, 189, 248, 0.22);
+    border: 1px solid rgba(139, 196, 182, 0.22);
   }
   .inset-desc {
     font-size: 10.5px;
-    color: #cbd5e1;
+    color: #b4ac97;
     line-height: 1.42;
   }
 
@@ -272,7 +272,7 @@
   }
   .mode-btn {
     background: rgba(15, 32, 58, 0.85);
-    border: 1px solid rgba(56, 189, 248, 0.28);
+    border: 1px solid rgba(139, 196, 182, 0.28);
     color: var(--text);
     font-size: 12px;
     font-weight: 700;
@@ -326,6 +326,44 @@
     .left-blueprint-col { display: none; }
     .right-blueprint-col { display: none; }
   }
+
+  /* 松烟、石绿与泥金 */
+  :root { --cyan:#90c9bc; --gold:#d9a155; --gold-bright:#f1d099; --muted:#c3d0c9; --border:#b6c7b237; --panel:#0e2123ed }
+  body {background:#0c1d21}
+  .top-header {inset:26px 3vw auto}
+  .title-block,.spec-pill,.back-btn {background:none; border:none; box-shadow:none; padding:0; backdrop-filter:none}
+  .title-row {display:grid;gap:16px}
+  .back-btn {color:#a4c0b8;font-weight:400;letter-spacing:2px}
+  .main-title {font:600 clamp(32px,3.3vw,58px) 'Songti SC',STSong,SimSun,serif;letter-spacing:.15em;text-shadow:none;color:#fff1d4}
+  .main-title:after {content:"辽";display:inline-block;vertical-align:top;border:1px solid #ee8d72;background:#993f2e;color:#ffe3c8;font:400 14px serif;padding:3px 4px;letter-spacing:0;border-radius:2px}
+  .sub-en {font:10px Georgia,serif;letter-spacing:3px;margin-top:10px;color:#d9bc86}
+  .title-block+ .title-block {max-width:min(26vw,340px)!important;text-align:right}
+  #statusHeadline {letter-spacing:1px;line-height:1.65}
+  #statusSub {margin-top:8px!important;color:#aabfb9!important}
+  .left-blueprint-col {top:190px;left:3vw;width:190px;bottom:30px}
+  .spec-pill {border-bottom:1px solid var(--border);border-radius:0;padding:9px 0;font-weight:400;color:#c3d0c9}
+  .wireframe-card,.right-blueprint-col {display:none}
+  body.notes .right-blueprint-col {display:flex;top:100px;bottom:120px;overflow-y:auto;pointer-events:auto;justify-content:flex-start}
+  body.notes .wireframe-card {display:flex}
+  body.notes .spec-stack {display:none}
+  .wireframe-card,.inset-card {background:var(--panel);border:1px solid var(--border);box-shadow:none}
+  .bottom-dock {bottom:18px;gap:12px}
+  .mode-bar {padding:5px;gap:3px;box-shadow:0 10px 32px #0004;border-radius:8px}
+  .mode-btn {font-size:13px;letter-spacing:.1em;font-weight:400;padding:9px 18px;border:0;color:#e9e2ce;background:transparent;border-radius:5px}
+  .mode-btn:hover {background:#ffffff15}
+  .mode-btn.active {background:#e4c28b;color:#281e15;box-shadow:none;font-weight:600}
+  .slider-strip {background:transparent;border:none;gap:24px;backdrop-filter:none;padding:0}
+  @media(max-width:1100px),(max-height:650px){.left-blueprint-col{display:none}}
+  @media(max-width:820px){
+    .title-block+.title-block,.slider-strip>span,.slider-item:nth-child(3){display:none}
+    .top-header {inset:15px 16px auto}
+    .title-row{gap:8px}.main-title{font-size:26px}.sub-en{font-size:9px;margin-top:4px}
+    .mode-bar {display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,490px)}
+    .mode-btn {padding:7px 0;font-size:12px;letter-spacing:0}
+    .slider-strip {gap:8px;font-size:10px}.slider-item {gap:3px}.slider-item input[type=range]{width:14vw}
+    .bottom-dock{inset:auto 6px 12px}
+    body.notes .right-blueprint-col {bottom:135px}
+  }
 </style>
 </head>
 <body>
@@ -336,17 +374,17 @@
 <div class="top-header">
   <div class="title-block">
     <div class="title-row">
-      <a class="back-btn" href="../index.html">◀ 返回陈列馆</a>
-      <span class="main-title">山西应县木塔（释迦塔）3D 内部构造与结构可视化</span>
+      <a class="back-btn" href="../index.html">←  返回陈列馆</a>
+      <span class="main-title">应县木塔</span>
     </div>
-    <div class="sub-en">3D STRUCTURAL & INTERIOR BUDDHA MANDALA VISUALIZATION · LIAO DYNASTY (1056 AD) · 67.31M PURE TIMBER</div>
+    <div class="sub-en">YINGXIAN  ·  SAKYAMUNI  PAGODA  /  1056</div>
   </div>
 
   <div class="title-block" style="border-left-color: var(--cyan); max-width: 440px;">
     <div style="font-size: 12px; font-weight: 800; color: var(--gold-bright);" id="statusHeadline">
-      🪓 120° 楔形解剖工程蓝图视图（明五暗四 + 五层辽代彩塑佛坛）
+      明五暗四  /  楔形剖面
     </div>
-    <div style="font-size: 11px; color: #cbd5e1; margin-top: 3px; line-height: 1.45;" id="statusSub">
+    <div style="font-size: 11px; color: #b4ac97; margin-top: 3px; line-height: 1.45;" id="statusSub">
       外看五层六檐，内藏四个刚性暗层（三角形斜撑密布），底层供 11 米释迦牟尼大佛，二至五层依次供五尊佛、四方佛、五尊佛、毗卢遮那与八大菩萨。
     </div>
   </div>
@@ -393,17 +431,17 @@
     </div>
   </div>
 
-  <div class="inset-card" style="border-color: rgba(56, 189, 248, 0.35);">
+  <div class="inset-card" style="border-color: rgba(139, 196, 182, 0.35);">
     <div class="inset-head" style="color: var(--cyan);">
       <span>🙏 五层内槽辽代彩塑佛坛配置</span>
       <small>共 26 尊彩塑</small>
     </div>
     <div class="inset-desc" style="font-size: 10.5px; line-height: 1.55;">
-      • <strong style="color:#fde047">五层：</strong>毗卢遮那佛居中 + 八大菩萨（9尊）<br>
-      • <strong style="color:#fde047">四层：</strong>释迦佛 + 阿难/迦叶 + 文殊/普贤（5尊）<br>
-      • <strong style="color:#fde047">三层：</strong>八角坛城四方佛面向四方（4尊）<br>
-      • <strong style="color:#fde047">二层：</strong>释迦佛 + 二胁侍 + 文殊/普贤（5尊）<br>
-      • <strong style="color:#fde047">一层：</strong>11米高释迦牟尼金身巨型坐像（1尊）
+      • <strong style="color:#edc681">五层：</strong>毗卢遮那佛居中 + 八大菩萨（9尊）<br>
+      • <strong style="color:#edc681">四层：</strong>释迦佛 + 阿难/迦叶 + 文殊/普贤（5尊）<br>
+      • <strong style="color:#edc681">三层：</strong>八角坛城四方佛面向四方（4尊）<br>
+      • <strong style="color:#edc681">二层：</strong>释迦佛 + 二胁侍 + 文殊/普贤（5尊）<br>
+      • <strong style="color:#edc681">一层：</strong>11米高释迦牟尼金身巨型坐像（1尊）
     </div>
   </div>
 </div>
@@ -411,34 +449,35 @@
 <!-- Bottom Interactive Controls -->
 <div class="bottom-dock">
   <div class="mode-bar">
-    <button class="mode-btn active" data-mode="blueprint">📐 120° 蓝图剖面（露五层佛坛+暗层斜撑）</button>
-    <button class="mode-btn" data-mode="elevation">📜 180° 内部构造正剖面（对标古建教材图）</button>
-    <button class="mode-btn" data-mode="full">🏯 整塔外观复原（五层六檐）</button>
-    <button class="mode-btn" data-mode="xray">🔧 大木作骨架与斜撑透视</button>
-    <button class="mode-btn" data-mode="explode">💥 九层筒中筒爆炸拆解</button>
-    <button class="mode-btn" id="btnQuake">🌊 元大德七级大地震模拟</button>
+    <button class="mode-btn active" data-mode="blueprint">楔形剖切</button>
+    <button class="mode-btn" data-mode="elevation">正立剖面</button>
+    <button class="mode-btn" data-mode="full">整塔外观</button>
+    <button class="mode-btn" data-mode="xray">木构透视</button>
+    <button class="mode-btn" data-mode="explode">逐层拆解</button>
+    <button class="mode-btn" id="btnQuake">地震演示</button>
+    <button class="mode-btn" id="notes">构造图解</button>
   </div>
 
   <div class="slider-strip">
     <div class="slider-item">
-      <span>🪓 剖切开口角度</span>
+      <span>剖切</span>
       <input id="slCut" type="range" min="0" max="200" value="125">
       <code id="valCut">125°</code>
     </div>
     <div class="slider-item">
-      <span>💥 层间爆炸间距</span>
+      <span>层距</span>
       <input id="slExplode" type="range" min="0" max="100" value="0">
       <code id="valExplode">0%</code>
     </div>
     <div class="slider-item">
-      <span>🏷️ 双侧引线标注</span>
+      <span>标注</span>
       <input id="chkLabels" type="checkbox" checked style="accent-color:var(--cyan);cursor:pointer;">
     </div>
     <div class="slider-item">
-      <span>🔄 自动微旋展示</span>
+      <span>环绕</span>
       <input id="chkAutoRot" type="checkbox" style="accent-color:var(--cyan);cursor:pointer;">
     </div>
-    <span style="color:var(--gold-bright);font-weight:700;">🖱️ 拖拽 360° 旋转 · 滚轮缩放</span>
+    <span style="color:var(--gold-bright);font-weight:700;">拖动旋转  ·  滚轮缩放</span>
   </div>
 </div>
 
@@ -521,7 +560,6 @@
   let rotY = -0.18;          // 默认正面微偏角，最佳展示前剖面与内部五层佛像
   let rotX = 0.20;           // 仰俯角
   let zoom = 1.02;
-  let panY = 6;
   let cutAngleDeg = 125;     // 默认 125° 前楔形剖切开口（对标图1与图3蓝图）
   let explodeAmount = 0.0;
   let isXray = false;
@@ -596,9 +634,9 @@
     const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
     const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
 
-    const cx = W * 0.49;
-    const cy = H * 0.52 + panY * dpr;
-    const baseScale = Math.min(W / 470, H / 390) * zoom;
+    const cx = W * 0.5;
+    const cy = (H - (W/dpr < 820 ? 55 : 95)*dpr) * .5;
+    const baseScale = Math.min(W / 226, (H - (W/dpr < 820 ? 215 : 145)*dpr) / (340 + 165*explodeAmount)) * zoom;
 
     const proj = (x, y, z, off = { dx: 0, dy: 0, dz: 0 }) =>
       project3D(x + off.dx, y + off.dy, z + off.dz, cx, cy, baseScale, cosY, sinY, cosX, sinX);
@@ -628,6 +666,30 @@
         glow
       });
     };
+
+    function roofFace(tx0,tz0,tx1,tz1,ex0,ez0,ex1,ez1,ridgeY,eaveY,a0,off) {
+      // Swept eaves with individual tile seams and hanging corner bells.
+      const tile=(f,t)=>{
+        const x=tx0+(tx1-tx0)*f,z=tz0+(tz1-tz0)*f;
+        const lift=Math.pow(2*f-1,4)*4.6*t*t;
+        return proj(x+(ex0+(ex1-ex0)*f-x)*t,ridgeY+(eaveY-ridgeY)*t-7*t*(1-t)+lift,z+(ez0+(ez1-ez0)*f-z)*t,off);
+      };
+      for(let n=0;n<14;n++){
+        const l=n/14,r=(n+1)/14;
+        const tone=32+Math.round(12*Math.cos(a0-rotY)+n%2*5);
+        const color='rgb('+tone+','+(tone+18)+','+(tone+20)+')';
+        const edge=tile(l,1),end=tile(r,1);
+        addPoly([tile(l,0),tile(r,0),tile(r,.55),end,edge,tile(l,.55)],color,color,.95,1,10);
+        addLine(tile(l,0),tile(l,.55),'#98a89a',.65,.56,false,12);
+        addLine(tile(l,.55),edge,'#98a89a',.65,.56,false,12);
+        addLine(edge,end,'#231e19',3.4,1,false,13);
+        addLine(edge,end,'#d7af6f',1.15,1,false,14);
+      }
+      const tip=tile(0,1);
+      const bell=proj(ex0,eaveY-1.4,ez0,off);
+      addLine(tip,bell,'#d6af70',.8,1,false,4);
+      addLine(bell,proj(ex0,eaveY-2.4,ez0,off),'#ffce79',3.1,1,false,5);
+    }
 
     // 绘制具有真实立体宽度的 3D 圆柱木柱 (带高光与暗部边)
     const addTimberColumn3D = (x, y0, y1, z, radius, off, isInner = false, isSectionEdge = false) => {
@@ -668,7 +730,7 @@
     // -----------------------------------------------------------------------
     const groundY = -148;
     const groundOff = getLayerOffset(0, nowSec);
-    for (const rRing of [96, 108]) {
+    for (const rRing of (cutAngleDeg ? [96, 108] : [])) {
       const ringPts = [];
       const segs = 64;
       for (let i = 0; i <= segs; i++) {
@@ -676,15 +738,15 @@
         ringPts.push(proj(rRing * Math.cos(a), groundY, rRing * Math.sin(a), groundOff));
       }
       for (let i = 0; i < segs; i++) {
-        addLine(ringPts[i], ringPts[i + 1], 'rgba(56, 189, 248, 0.35)', 1.0, 1.0, false, -60);
+        addLine(ringPts[i], ringPts[i + 1], 'rgba(139, 196, 182, 0.35)', 1.0, 1.0, false, -60);
       }
     }
-    const degTicks = [0, 40, 90, 135, 180, 225, 270, 315];
-    for (const deg of degTicks) {
+    const degTicks = [0, 45, 90, 135, 180, 225, 270, 315];
+    for (const deg of (cutAngleDeg ? degTicks : [])) {
       const rad = (deg * Math.PI) / 180;
       const pIn = proj(92 * Math.cos(rad), groundY, 92 * Math.sin(rad), groundOff);
       const pOut = proj(113 * Math.cos(rad), groundY, 113 * Math.sin(rad), groundOff);
-      addLine(pIn, pOut, 'rgba(56, 189, 248, 0.45)', 1.1, 1.0, false, -58);
+      addLine(pIn, pOut, 'rgba(139, 196, 182, 0.45)', 1.1, 1.0, false, -58);
       prims.push({
         type: 'groundText',
         pt: proj(121 * Math.cos(rad), groundY, 121 * Math.sin(rad), groundOff),
@@ -708,8 +770,8 @@
       // ===== LEVEL 0: 双层青石须弥座台基 + 踏道台阶 + 剖面石基切口 =====
       if (st.type === 'base') {
         const tiers = [
-          { y0: yBot, y1: yBot + 8, r: st.rOut + 6, fill: '#94a3b8', topFill: '#cbd5e1' },
-          { y0: yBot + 8, y1: yTop, r: st.rOut - 2, fill: '#adb5bd', topFill: '#e2e8f0' }
+          { y0: yBot, y1: yBot + 8, r: st.rOut + 6, fill: '#94a3b8', topFill: '#b4ac97' },
+          { y0: yBot + 8, y1: yTop, r: st.rOut - 2, fill: '#adb5bd', topFill: '#c1b7a1' }
         ];
         for (const tier of tiers) {
           for (let i = 0; i < 8; i++) {
@@ -756,19 +818,19 @@
         const pLeiBot = proj(0, yBase - 18, 0, off);
         const pSpireTop = proj(0, yTip, 0, off);
         addTimberColumn3D(0, yBase - 18, yBase + 4, 0, 2.2, off, true, false);
-        addLine(proj(0, yBase, 0, off), pSpireTop, '#fde047', 3.2, 1.0, true);
+        addLine(proj(0, yBase, 0, off), pSpireTop, '#edc681', 3.2, 1.0, true);
 
         // 铁刹仰莲、覆钵、七重相轮、火焰宝珠
         const rings = [
           { dy: 3, r: 9.5, h: 3.5, fill: '#b45309' },
           { dy: 8, r: 7.8, h: 3.0, fill: '#d97706' },
-          { dy: 14, r: 6.2, h: 1.8, fill: '#f59e0b' },
-          { dy: 18, r: 5.7, h: 1.8, fill: '#f59e0b' },
-          { dy: 22, r: 5.2, h: 1.8, fill: '#f59e0b' },
+          { dy: 14, r: 6.2, h: 1.8, fill: '#b9783c' },
+          { dy: 18, r: 5.7, h: 1.8, fill: '#b9783c' },
+          { dy: 22, r: 5.2, h: 1.8, fill: '#b9783c' },
           { dy: 26, r: 4.7, h: 1.8, fill: '#fbbf24' },
           { dy: 30, r: 4.2, h: 1.8, fill: '#fbbf24' },
           { dy: 34, r: 3.7, h: 1.8, fill: '#fbbf24' },
-          { dy: 38, r: 3.2, h: 1.8, fill: '#fde047' },
+          { dy: 38, r: 3.2, h: 1.8, fill: '#edc681' },
           { dy: 45, r: 2.8, h: 3.2, fill: '#fef08a' }
         ];
         for (const rg of rings) {
@@ -789,7 +851,7 @@
           const ex = ming5.eaveR * Math.cos(a);
           const ez = ming5.eaveR * Math.sin(a);
           const pCorner = proj(ex, ming5.y0 + ming5.h + 3, ez, off5);
-          addLine(pChainTop, pCorner, 'rgba(253, 224, 71, 0.65)', 1.1, 0.9);
+          addLine(pChainTop, pCorner, 'rgba(221, 184, 122, 0.65)', 1.1, 0.9);
         }
 
         calloutAnchorsRight.push({
@@ -813,7 +875,7 @@
       }
       addPoly(floorPtsOut, isAn ? 'rgba(120, 71, 26, 0.82)' : 'rgba(146, 88, 34, 0.88)', '#fbbf24', 1.1, 0.95, -18);
       if (!isAn) {
-        addPoly(floorPtsIn, 'rgba(217, 119, 6, 0.42)', '#fde047', 1.0, 0.92, -16);
+        addPoly(floorPtsIn, 'rgba(217, 119, 6, 0.42)', '#edc681', 1.0, 0.92, -16);
       }
 
       // 2) 绘制内槽后半圈暖金色佛龛背屏墙（未被剖切的后方 4 个八角面）
@@ -859,8 +921,8 @@
           const pi1B = proj(ix1, yBot + 1, iz1, off);
           addLine(pi0T, pi1T, '#d97706', 2.2, 0.95);
           if (isAn || isXray) {
-            addLine(pi0B, pi1T, '#fde047', 1.5, 0.9);
-            addLine(pi0T, pi1B, '#fde047', 1.5, 0.9);
+            addLine(pi0B, pi1T, '#edc681', 1.5, 0.9);
+            addLine(pi0T, pi1B, '#edc681', 1.5, 0.9);
           }
         }
 
@@ -880,9 +942,9 @@
           // 暗层径向三角形斜撑桁架（图1/图3重点标注的“暗层三角形斜撑密布”！）
           if (isAn || isXray) {
             const pMid = proj((ox0 + ix0) * 0.5, yTop - 0.5, (oz0 + iz0) * 0.5, off);
-            addLine(poB, pMid, '#fde047', 2.0, 0.98, quakeActive);
-            addLine(piB, pMid, '#fde047', 2.0, 0.98, quakeActive);
-            addLine(poB, piT, '#38bdf8', 1.6, 0.92, true);
+            addLine(poB, pMid, '#edc681', 2.0, 0.98, quakeActive);
+            addLine(piB, pMid, '#edc681', 2.0, 0.98, quakeActive);
+            addLine(poB, piT, '#8fcabd', 1.6, 0.92, true);
           }
 
           // 柱头斗栱铺作（多层挑出华拱与下昂）
@@ -894,8 +956,8 @@
           const pCap = proj(ox0, yTop - 2.2, oz0, off);
           const pTier1 = proj(dgx1, yTop - 0.4, dgz1, off);
           const pTier2 = proj(dgx2, yTop + 1.8, dgz2, off);
-          addLine(pCap, pTier1, '#f59e0b', 2.4, 0.98);
-          addLine(pTier1, pTier2, '#fde047', 2.6, 0.98);
+          addLine(pCap, pTier1, '#b9783c', 2.4, 0.98);
+          addLine(pTier1, pTier2, '#edc681', 2.6, 0.98);
         }
 
         // 3c. 外槽每面 2 根平柱（凑齐外槽 24 柱）+ 外壁板/格子门 + 暗层环向三角形斜撑
@@ -924,13 +986,20 @@
             const pmT1 = proj(ox0 * 0.67 + ox1 * 0.33, yTop - 1, oz0 * 0.67 + oz1 * 0.33, off);
             const pmT2 = proj(ox0 * 0.33 + ox1 * 0.67, yTop - 1, oz0 * 0.33 + oz1 * 0.67, off);
             const pmB  = proj((ox0 + ox1) * 0.5, yBot + 1, (oz0 + oz1) * 0.5, off);
-            addLine(po0B, pmT1, '#fde047', 1.9, 0.96, quakeActive);
-            addLine(pmT1, pmB,  '#fde047', 1.9, 0.96, quakeActive);
-            addLine(pmB,  pmT2, '#fde047', 1.9, 0.96, quakeActive);
-            addLine(pmT2, po1B, '#fde047', 1.9, 0.96, quakeActive);
+            addLine(po0B, pmT1, '#edc681', 1.9, 0.96, quakeActive);
+            addLine(pmT1, pmB,  '#edc681', 1.9, 0.96, quakeActive);
+            addLine(pmB,  pmT2, '#edc681', 1.9, 0.96, quakeActive);
+            addLine(pmT2, po1B, '#edc681', 1.9, 0.96, quakeActive);
           } else if (!isXray) {
             // 明层木色雕花格子门与夹泥墙面
-            addPoly([po0B, po1B, po1T, po0T], 'rgba(161, 98, 42, 0.76)', '#78350f', 1.0, 0.92);
+            addPoly([po0B, po1B, po1T, po0T], '#532e20', '#311e17', 1);
+            const pane=(f,h)=>proj((ox0+(ox1-ox0)*f)*1.015,yBot+h*st.h,(oz0+(oz1-oz0)*f)*1.015,off);
+            for(let j=0;j<3;j++){
+              const l=(j+.12)/3,r=(j+.88)/3;
+              addPoly([pane(l,.23),pane(r,.23),pane(r,.78),pane(l,.78)],'#f6b45b','#a46b35',.7,1,1);
+              for(let n=1;n<6;n++)addLine(pane(l+(r-l)*n/6,.23),pane(l+(r-l)*n/6,.78),'#482418',.85,1,false,2);
+              for(const h of [.34,.61,.7])addLine(pane(l,h),pane(r,h),'#482418',.85,1,false,2);
+            }
           }
 
           // 平坐勾栏阳台（每个明层底部/暗层顶部外挑阳台）
@@ -958,18 +1027,7 @@
           if (!isXray) {
             const ex0 = st.eaveR * Math.cos(a0), ez0 = st.eaveR * Math.sin(a0);
             const ex1 = st.eaveR * Math.cos(a1), ez1 = st.rVeranda ? st.eaveR * Math.sin(a1) : 0;
-            const pe0 = proj(ex0, vyTop - 2.5, ez0, off);
-            const pe1 = proj(ex1, vyTop - 2.5, ez1, off);
-            const pr0 = proj(ox0, vyTop + 6.5, oz0, off);
-            const pr1 = proj(ox1, vyTop + 6.5, oz1, off);
-            addPoly([pr0, pr1, pe1, pe0], 'rgba(71, 85, 105, 0.92)', '#cbd5e1', 1.2, 0.96);
-            // 瓦垄条纹
-            for (let tr = 1; tr <= 3; tr++) {
-              const kf = tr / 4;
-              const tTop = proj(ox0 + (ox1 - ox0) * kf, vyTop + 6.5, oz0 + (oz1 - oz0) * kf, off);
-              const tBot = proj(ex0 + (ex1 - ex0) * kf, vyTop - 2.5, ez0 + (ez1 - ez0) * kf, off);
-              addLine(tTop, tBot, 'rgba(148, 163, 184, 0.48)', 0.9, 0.9);
-            }
+            roofFace(ox0,oz0,ox1,oz1,ex0,ez0,ex1,ez1,vyTop+6.5,vyTop-2.5,a0,off);
           }
         }
 
@@ -994,30 +1052,18 @@
             const pT1 = proj(tx1, ridgeY, tz1, off);
 
             if (!isXray) {
-              const roofColor = st.type === 'ming5' ? 'rgba(64, 78, 98, 0.94)' : 'rgba(75, 89, 110, 0.92)';
-              if (st.type === 'ming5') {
-                addPoly([pT0, pE1, pE0], roofColor, '#e2e8f0', 1.3, 0.96);
-              } else {
-                addPoly([pT0, pT1, pE1, pE0], roofColor, '#cbd5e1', 1.2, 0.95);
-              }
-              // 筒瓦瓦垄纹理
-              for (let rLine = 1; rLine <= 3; rLine++) {
-                const f = rLine / 4;
-                const pRTop = proj(tx0 + (tx1 - tx0) * f, ridgeY, tz0 + (tz1 - tz0) * f, off);
-                const pRBot = proj(ex0 + (ex1 - ex0) * f, eaveY + 1.8, ez0 + (ez1 - ez0) * f, off);
-                addLine(pRTop, pRBot, 'rgba(203, 213, 225, 0.42)', 0.85, 0.9);
-              }
+              roofFace(tx0,tz0,tx1,tz1,ex0,ez0,ex1,ez1,ridgeY,eaveY,a0,off);
             }
             // 翼角戗脊与金木角梁
-            addLine(pT0, pE0, '#f59e0b', 1.8, 0.95);
+            addLine(pT0, pE0, '#b9783c', 1.8, 0.95);
           } else if (st.type === 'ming5') {
             // 五层八角攒尖顶在剖切口处露出内部的草栿、平梁、侏儒柱与雷公柱木屋架（对标图1与图3顶部！）
             const pApex = proj(0, ridgeY, 0, off);
             const pBeamOut = proj(ox0, yTop, oz0, off);
             const pBeamIn = proj(ix0, yTop + 9, iz0, off);
-            addLine(pApex, pBeamOut, '#d99b52', 2.2, 0.95);
+            addLine(pApex, pBeamOut, '#ba6943', 2.2, 0.95);
             addLine(pBeamOut, pBeamIn, '#b07232', 2.0, 0.95);
-            addLine(proj(ix0, yTop, iz0, off), pBeamIn, '#f59e0b', 1.8, 0.95);
+            addLine(proj(ix0, yTop, iz0, off), pBeamIn, '#b9783c', 1.8, 0.95);
           }
         }
       }
@@ -1096,20 +1142,45 @@
   // =========================================================================
   // 4. 渲染蓝图网格、立体木柱、3D 莲座金佛与左右工程引线标注
   // =========================================================================
-  function drawBlueprintGrid(W, H, dpr) {
-    ctx.save();
-    const step = 28 * dpr;
-    ctx.lineWidth = 1;
-
-    for (let x = 0; x < W; x += step) {
-      ctx.strokeStyle = (Math.round(x / step) % 5 === 0) ? 'rgba(56, 189, 248, 0.14)' : 'rgba(56, 189, 248, 0.05)';
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  // Cache the moonlit mountain silhouettes at display resolution.
+  const sky = document.createElement('canvas');
+  function drawBackdrop(W, H, dpr) {
+    if (sky.width !== W || sky.height !== H) {
+      sky.width=W; sky.height=H;
+      const c=sky.getContext('2d');
+      const gradient=c.createLinearGradient(0,0,0,H);
+      ['#0a1a21','#204244','#55736a','#294747','#0a181d'].forEach((v,i)=>gradient.addColorStop(i/4,v));
+      c.fillStyle=gradient; c.fillRect(0,0,W,H);
+      const x=.5*W,y=.33*H,r=Math.min(.26*W,.185*H);
+      const light=c.createRadialGradient(x,y,0,x,y,2.15*r);
+      light.addColorStop(0,'#ffe3a482'); light.addColorStop(1,'#ffcf8500');
+      c.fillStyle=light;c.fillRect(0,0,W,H);
+      const moon=c.createLinearGradient(x,y-r,x,y+r);
+      moon.addColorStop(0,'#ffedbe'); moon.addColorStop(1,'#dcb67526');
+      c.fillStyle=moon;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
+      let seed=3782;
+      const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+      for(let i=0;i<460;i++){
+        c.fillStyle='rgba(255,240,196,'+rand()*.55+')';
+        c.fillRect(rand()*W,rand()*H*.47,dpr,dpr);
+      }
+      for (let k=0;k<6;k++) {
+        c.beginPath();c.moveTo(0,H);
+        for(let px=0;px<W+2;px+=2) {
+          const t=px/W, phase=t*16+k*5.7;
+          const ridge=.55+k*.056-.22*Math.abs(t-.5)+.036*Math.sin(phase)+.024*Math.sin(phase*2.6)+.009*Math.cos(phase*8)+.006*rand();
+          c.lineTo(px,H*ridge);
+        }
+        c.lineTo(W,H);c.closePath();
+        const shade=c.createLinearGradient(0,H*(.41+k*.056),0,H*(.68+k*.056));
+        shade.addColorStop(0,'#102a31aa');shade.addColorStop(1,'#13262905');
+        c.fillStyle=shade;c.fill();
+      }
+      const vignette=c.createRadialGradient(W/2,H*.48,0,W/2,H*.48,W*.65);
+      vignette.addColorStop(0,'#00141400');vignette.addColorStop(1,'#021013c9');
+      c.fillStyle=vignette;c.fillRect(0,0,W,H);
     }
-    for (let y = 0; y < H; y += step) {
-      ctx.strokeStyle = (Math.round(y / step) % 5 === 0) ? 'rgba(56, 189, 248, 0.14)' : 'rgba(56, 189, 248, 0.05)';
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    }
-    ctx.restore();
+    ctx.drawImage(sky,0,0);
   }
 
   function drawBuddha3D(p, dpr) {
@@ -1126,7 +1197,7 @@
     // 1) 背后暖金佛光背光 (Mandorla / Aureole Glow)
     const cyBody = yBot - hPx * 0.52;
     const gradGlow = ctx.createRadialGradient(x, cyBody, hPx * 0.08, x, cyBody, hPx * 0.65);
-    gradGlow.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
+    gradGlow.addColorStop(0, 'rgba(221, 184, 122, 0.55)');
     gradGlow.addColorStop(0.55, 'rgba(245, 158, 11, 0.22)');
     gradGlow.addColorStop(1, 'rgba(245, 158, 11, 0.0)');
     ctx.fillStyle = gradGlow;
@@ -1135,7 +1206,7 @@
     ctx.fill();
 
     // 火焰背光金边环
-    ctx.strokeStyle = 'rgba(253, 224, 71, 0.78)';
+    ctx.strokeStyle = 'rgba(221, 184, 122, 0.78)';
     ctx.lineWidth = Math.max(1.0, 1.3 * dpr);
     ctx.beginPath();
     ctx.ellipse(x, cyBody, wBase * 0.62, hPx * 0.44, 0, 0, Math.PI * 2);
@@ -1144,7 +1215,7 @@
     // 2) 多层仰覆莲花宝座 (Lotus Pedestal)
     const lotusH = hPx * 0.22;
     ctx.fillStyle = '#b45309';
-    ctx.strokeStyle = '#fde047';
+    ctx.strokeStyle = '#edc681';
     ctx.lineWidth = 1.0 * dpr;
     ctx.beginPath();
     ctx.ellipse(x, yBot - lotusH * 0.35, wBase * 0.58, lotusH * 0.35, 0, 0, Math.PI * 2);
@@ -1175,8 +1246,8 @@
     const yShoulder = yBot - hPx * 0.66;
     const wShoulder = wBase * 0.38;
     const torsoGrad = ctx.createLinearGradient(x - wShoulder, yShoulder, x + wShoulder, yLap);
-    torsoGrad.addColorStop(0, '#fde047');
-    torsoGrad.addColorStop(0.5, '#f59e0b');
+    torsoGrad.addColorStop(0, '#edc681');
+    torsoGrad.addColorStop(0.5, '#b9783c');
     torsoGrad.addColorStop(1, '#b45309');
     ctx.fillStyle = torsoGrad;
     ctx.beginPath();
@@ -1207,7 +1278,7 @@
     ctx.stroke();
 
     // 佛面金身
-    ctx.fillStyle = '#fde047';
+    ctx.fillStyle = '#edc681';
     ctx.strokeStyle = '#92400e';
     ctx.beginPath();
     ctx.arc(x, yHead, rHead, 0, Math.PI * 2);
@@ -1233,11 +1304,11 @@
   }
 
   function drawCalloutLeaderLines(leftAnchors, rightAnchors, W, H, dpr) {
-    if (!showLabels || (W / dpr) < 760) return;
+    if (!showLabels || document.body.classList.contains("notes") || W/dpr < 820) return;
     ctx.save();
 
     // 左侧固定 X 栏（对标图3左侧：第五层、暗层、第四层、暗层、第三层、暗层、第二层、暗层、第一层）
-    const leftX = (W / dpr > 1060) ? 255 * dpr : 24 * dpr;
+    const leftX = Math.max(W * .5 - 375*dpr, W/dpr > 1100 ? 235*dpr : 20*dpr);
     const sortedLeft = [...leftAnchors].sort((a, b) => a.pt.sy - b.pt.sy);
     let lastLY = -999;
 
@@ -1247,14 +1318,14 @@
       lastLY = ty;
 
       // 引线与圆点锚标
-      ctx.strokeStyle = item.isAn ? 'rgba(56, 189, 248, 0.72)' : 'rgba(253, 224, 71, 0.8)';
+      ctx.strokeStyle = item.isAn ? 'rgba(139, 196, 182, 0.72)' : 'rgba(221, 184, 122, 0.8)';
       ctx.lineWidth = 1.15 * dpr;
       ctx.beginPath();
       ctx.moveTo(leftX + 125 * dpr, ty);
       ctx.lineTo(item.pt.sx, item.pt.sy);
       ctx.stroke();
 
-      ctx.fillStyle = item.isAn ? '#38bdf8' : '#fde047';
+      ctx.fillStyle = item.isAn ? '#8fcabd' : '#edc681';
       ctx.beginPath();
       ctx.arc(item.pt.sx, item.pt.sy, 2.8 * dpr, 0, Math.PI * 2);
       ctx.fill();
@@ -1270,23 +1341,23 @@
     }
 
     // 右侧固定 X 栏（对标图1与图3右侧：铁刹、八角攒尖顶、毗卢遮那佛及八大菩萨、四方佛、斗栱系统、11米大佛、双层石台基）
-    const rightX = (W / dpr > 1060) ? W - 275 * dpr : W - 210 * dpr;
+    const rightX = Math.min(W * .5 + 245*dpr, W - 205*dpr);
     const sortedRight = [...rightAnchors].sort((a, b) => a.pt.sy - b.pt.sy);
     let lastRY = -999;
 
     for (const item of sortedRight) {
       let ty = item.pt.sy;
-      if (ty - lastRY < 28 * dpr) ty = lastRY + 28 * dpr;
+      if (ty - lastRY < 33 * dpr) ty = lastRY + 33 * dpr;
       lastRY = ty;
 
-      ctx.strokeStyle = 'rgba(253, 224, 71, 0.78)';
+      ctx.strokeStyle = 'rgba(221, 184, 122, 0.78)';
       ctx.lineWidth = 1.15 * dpr;
       ctx.beginPath();
       ctx.moveTo(item.pt.sx, item.pt.sy);
       ctx.lineTo(rightX - 8 * dpr, ty);
       ctx.stroke();
 
-      ctx.fillStyle = '#fde047';
+      ctx.fillStyle = '#edc681';
       ctx.beginPath();
       ctx.arc(item.pt.sx, item.pt.sy, 2.8 * dpr, 0, Math.PI * 2);
       ctx.fill();
@@ -1302,7 +1373,7 @@
 
       if (item.sub) {
         ctx.font = `500 ${Math.round(9.8 * dpr)}px "WenQuanYi Micro Hei", "PingFang SC", sans-serif`;
-        ctx.fillStyle = '#38bdf8';
+        ctx.fillStyle = '#8fcabd';
         ctx.fillText(item.sub, rightX, ty + 9 * dpr);
       }
     }
@@ -1321,7 +1392,7 @@
       const W = wCanvas.width, H = wCanvas.height;
       wCtx.clearRect(0, 0, W, H);
 
-      wCtx.strokeStyle = 'rgba(56, 189, 248, 0.78)';
+      wCtx.strokeStyle = 'rgba(139, 196, 182, 0.78)';
       wCtx.fillStyle = 'rgba(14, 116, 144, 0.18)';
       wCtx.lineWidth = 1.1;
 
@@ -1378,8 +1449,8 @@
       }
 
       // 高度标尺线
-      wCtx.strokeStyle = 'rgba(253, 224, 71, 0.65)';
-      wCtx.fillStyle = '#fde047';
+      wCtx.strokeStyle = 'rgba(221, 184, 122, 0.65)';
+      wCtx.fillStyle = '#edc681';
       wCtx.font = '9.5px monospace';
       wCtx.beginPath();
       wCtx.moveTo(18, 14); wCtx.lineTo(18, 256);
@@ -1397,7 +1468,7 @@
 
       // 绘制内外槽柱 + 上下梁栿 + 黄色高亮三角形剪刀撑
       tCtx.fillStyle = '#78471a';
-      tCtx.strokeStyle = '#d99b52';
+      tCtx.strokeStyle = '#ba6943';
       tCtx.lineWidth = 2;
 
       // 上下平坐梁
@@ -1413,7 +1484,7 @@
       }
 
       // 密集三角形斜撑（叉手 & 托脚）
-      tCtx.strokeStyle = '#fde047';
+      tCtx.strokeStyle = '#edc681';
       tCtx.lineWidth = 3.2;
       for (let i = 0; i < colsX.length - 1; i++) {
         const x0 = colsX[i], x1 = colsX[i + 1];
@@ -1424,17 +1495,17 @@
         tCtx.lineTo(x1, H - 24);
         tCtx.stroke();
 
-        tCtx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+        tCtx.strokeStyle = 'rgba(139, 196, 182, 0.85)';
         tCtx.lineWidth = 1.8;
         tCtx.beginPath();
         tCtx.moveTo(x0, 27);
         tCtx.lineTo(x1, H - 24);
         tCtx.stroke();
-        tCtx.strokeStyle = '#fde047';
+        tCtx.strokeStyle = '#edc681';
         tCtx.lineWidth = 3.2;
       }
 
-      tCtx.fillStyle = '#fde047';
+      tCtx.fillStyle = '#edc681';
       tCtx.font = 'bold 10px sans-serif';
       tCtx.fillText('▲ 叉手/托脚三角形抗剪桁架', 48, 13);
     }
@@ -1449,7 +1520,7 @@
       const cx = W * 0.52;
       // 下层外槽大柱
       dCtx.fillStyle = '#9a3412';
-      dCtx.strokeStyle = '#f59e0b';
+      dCtx.strokeStyle = '#b9783c';
       dCtx.lineWidth = 1.5;
       dCtx.fillRect(cx - 11, 74, 22, 44);
       dCtx.strokeRect(cx - 11, 74, 22, 44);
@@ -1462,8 +1533,8 @@
       // 一跳华拱、二跳华拱、三跳挑檐枋层层出跳
       const tiers = [
         { y: 50, w: 68, h: 10, fill: '#eab308' },
-        { y: 38, w: 102, h: 10, fill: '#f59e0b' },
-        { y: 26, w: 138, h: 10, fill: '#fde047' }
+        { y: 38, w: 102, h: 10, fill: '#b9783c' },
+        { y: 26, w: 138, h: 10, fill: '#edc681' }
       ];
       for (const t of tiers) {
         dCtx.fillStyle = t.fill;
@@ -1472,7 +1543,7 @@
       }
 
       // 双下昂（斜向下挑的杠杆昂嘴）
-      dCtx.strokeStyle = '#38bdf8';
+      dCtx.strokeStyle = '#8fcabd';
       dCtx.lineWidth = 3.2;
       dCtx.beginPath();
       dCtx.moveTo(cx + 22, 22);
@@ -1486,10 +1557,10 @@
       dCtx.fillRect(cx + 12, 4, 16, 24);
       dCtx.strokeRect(cx + 12, 4, 16, 24);
 
-      dCtx.fillStyle = '#38bdf8';
+      dCtx.fillStyle = '#8fcabd';
       dCtx.font = 'bold 10px sans-serif';
       dCtx.fillText('◀ 双下昂斜挑', 10, 56);
-      dCtx.fillStyle = '#fde047';
+      dCtx.fillStyle = '#edc681';
       dCtx.fillText('叉柱造内收 ▲', cx + 32, 18);
     }
   }
@@ -1519,11 +1590,20 @@
     ctx.clearRect(0, 0, W, H);
 
     // 1) 工程蓝图方格背景
-    drawBlueprintGrid(W, H, dpr);
+    drawBackdrop(W, H, dpr);
 
     // 2) 构建并排序所有 3D 构件
     const { prims, calloutAnchorsLeft, calloutAnchorsRight } = buildScenePrimitives(nowSec, W, H, dpr);
 
+    const footing = prims.find(p=>p.type==='groundText');
+    if (!footing) {
+      const floor=project3D(0,-148,0,W*.5,(H-(W/dpr < 820?55:95)*dpr)*.5,Math.min(W/226,(H-(W/dpr<820?215:145)*dpr)/340)*zoom,1,0,Math.cos(rotX),Math.sin(rotX));
+      ctx.save();
+      ctx.translate(floor.sx,floor.sy);ctx.scale(1,.2);
+      const shade=ctx.createRadialGradient(0,0,0,0,0,137*floor.scaleP);
+      shade.addColorStop(0,'#000d');shade.addColorStop(1,'#0000');
+      ctx.fillStyle=shade;ctx.fillRect(-W,-W,W*2,W*2);ctx.restore();
+    }
     // 3) 逐个绘制 3D 图元
     for (let i = 0; i < prims.length; i++) {
       const p = prims[i];
@@ -1578,7 +1658,7 @@
         ctx.lineTo(pTop.sx, pTop.sy);
         ctx.stroke();
         // 高光柱芯
-        ctx.strokeStyle = isInner ? '#ea580c' : '#d99b52';
+        ctx.strokeStyle = isInner ? '#ea580c' : '#ba6943';
         ctx.lineWidth = Math.max(1.0, wPx * 0.58);
         ctx.beginPath();
         ctx.moveTo(pBot.sx - wPx * 0.1, pBot.sy);
@@ -1588,7 +1668,7 @@
         drawBuddha3D(p, dpr);
       } else if (p.type === 'groundText') {
         ctx.font = `bold ${Math.round(10 * dpr)}px monospace`;
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.78)';
+        ctx.fillStyle = 'rgba(139, 196, 182, 0.78)';
         ctx.textAlign = 'center';
         ctx.fillText(p.text, p.pt.sx, p.pt.sy);
       }
@@ -1643,35 +1723,41 @@
       document.querySelectorAll('.mode-btn[data-mode]').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const m = btn.dataset.mode;
+      showLabels=document.getElementById('chkLabels').checked = m!=='full';
+
+      quakeActive=false;
+      document.getElementById('btnQuake').classList.remove('active');
+      document.body.classList.remove('notes');
+      document.getElementById('notes').classList.remove('active');
 
       if (m === 'blueprint') {
         cutAngleDeg = 125; slCut.value = 125; valCut.textContent = '125°';
         explodeAmount = 0; slExplode.value = 0; valExplode.textContent = '0%';
         isXray = false; rotY = -0.18; rotX = 0.20; zoom = 1.02;
-        statusHeadline.textContent = '🪓 120° 楔形解剖工程蓝图视图（明五暗四 + 五层辽代彩塑佛坛）';
+        statusHeadline.textContent = '明五暗四  /  楔形剖面';
         statusSub.textContent = '前向切开 125° 楔形口，完整露出底层 11m 释迦牟尼大佛、二至五层佛坛与四个暗层三角形斜撑桁架。';
       } else if (m === 'elevation') {
         cutAngleDeg = 180; slCut.value = 180; valCut.textContent = '180°';
         explodeAmount = 0; slExplode.value = 0; valExplode.textContent = '0%';
         isXray = false; rotY = 0.0; rotX = 0.04; zoom = 1.06;
-        statusHeadline.textContent = '📜 180° 正立面中轴纵剖视图（1:1 还原《应县木塔内部构造示意图》）';
+        statusHeadline.textContent = '中轴纵剖  /  180°';
         statusSub.textContent = '沿东西中轴线垂直切开前半塔：自下而上清晰呈现五层佛像群与四道暗层平坐刚性环。';
       } else if (m === 'full') {
         cutAngleDeg = 0; slCut.value = 0; valCut.textContent = '0°';
         explodeAmount = 0; slExplode.value = 0; valExplode.textContent = '0%';
-        isXray = false; rotY = -0.35; rotX = 0.18; zoom = 1.0;
-        statusHeadline.textContent = '🏯 应县木塔整塔外观复原（五层六檐 · 八角攒尖 · 辽代铁刹）';
+        isXray = false; rotY = -0.21; rotX = 0.112; zoom = 1.0;
+        statusHeadline.textContent = '五层六檐  /  八角攒尖';
         statusSub.textContent = '底层重檐副阶周匝，每层外檐柱微向内收分，形成刚健优美的辽代楼阁式木塔轮廓。';
       } else if (m === 'xray') {
         cutAngleDeg = 60; slCut.value = 60; valCut.textContent = '60°';
         isXray = true;
-        statusHeadline.textContent = '🔧 全塔大木作内外槽柱网（24+8柱）与暗层斜撑透视';
+        statusHeadline.textContent = '全塔大木作内外槽柱网（24+8柱）与暗层斜撑透视';
         statusSub.textContent = '剥离瓦面与墙体，高亮显示四个暗层中的黄色/青色三角形剪刀撑与五层内槽金佛。';
       } else if (m === 'explode') {
         cutAngleDeg = 115; slCut.value = 115; valCut.textContent = '115°';
         explodeAmount = 0.65; slExplode.value = 65; valExplode.textContent = '65%';
-        isXray = false; zoom = 0.80;
-        statusHeadline.textContent = '💥 「明五暗四」九层筒中筒垂直爆炸拆解';
+        isXray = false; zoom = 1.0;
+        statusHeadline.textContent = '「明五暗四」九层筒中筒垂直爆炸拆解';
         statusSub.textContent = '将台基、五个明层、四个暗层与铁刹沿垂直轴拉开，直观检验各层叠装关系。';
       }
     });
@@ -1680,8 +1766,13 @@
   document.getElementById('btnQuake').addEventListener('click', e => {
     quakeActive = !quakeActive;
     e.currentTarget.classList.toggle('active', quakeActive);
-    if (quakeActive) {
-      statusHeadline.textContent = '🌊 元大德七年 (1303) 八级大地震抗震响应模拟（大震七日，唯塔独存）';
+    if (!quakeActive) {
+      statusHeadline.textContent = e.currentTarget.dataset.head;
+      statusSub.textContent = e.currentTarget.dataset.sub;
+    } else {
+      e.currentTarget.dataset.head=statusHeadline.textContent;
+      e.currentTarget.dataset.sub=statusSub.textContent;
+      statusHeadline.textContent = '结构摆动  /  示意动画';
       statusSub.textContent = '观察四个暗层的三角形斜撑刚性环如何锁死水平剪切，配合 54 种斗栱榫卯摩擦耗散地震能量！';
     }
   });
@@ -1704,6 +1795,10 @@
     autoRotate = e.target.checked;
   });
 
+  document.getElementById('notes').onclick = e => {
+    e.currentTarget.classList.toggle('active', document.body.classList.toggle('notes'));
+  };
+  document.querySelector('[data-mode="full"]').click();
   requestAnimationFrame(render);
 })();
 </script>

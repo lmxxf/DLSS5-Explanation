@@ -114,7 +114,7 @@ const stoneMap=(()=>{
  }
  ctx.putImageData(im,0,0);let map=new T.CanvasTexture(c);map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=4;return map
 })();
-const rock=lam(0xffffff,{vertexColors:true,map:stoneMap,side:T.DoubleSide});
+const rock=new T.MeshStandardMaterial({vertexColors:true,map:stoneMap,bumpMap:stoneMap,bumpScale:.105,roughness:.94,side:T.DoubleSide});
 // Conglomerate beds, eroded vertical ribs and a recessed central break.
 function surface(s,y){
  const top=smooth((y-64)/23),flank=smooth((abs(s)-76)/32),rough=max(top,flank);
@@ -137,8 +137,8 @@ function surface(s,y){
   depth=max(depth,n.depth*smooth((edge+.28)/min(1.3,.45+r*.08)))
  }
  const recess=smooth(depth/1.55);
- let color=C(0xb79988).lerp(C(0x382a29),clamp(.13+.34*rough+.22*t+.16*flute+.24*layer+streak*.43+fracture*.42));
- color.lerp(C(0xb8937e),scar*.64).multiplyScalar((1-recess*.925)*max(.38,1+.28*grit+.22*layer));
+ let color=C(0xb68e79).lerp(C(0x37262a),clamp(.13+.34*rough+.22*t+.16*flute+.24*layer+streak*.43+fracture*.42));
+ color.lerp(C(0xb08776),scar*.47).multiplyScalar((1-recess*.925)*max(.38,1+.28*grit+.22*layer));
  let green=smooth((y-110+7*t+3*flute+smooth((s-55)/40)*9)/13);
  color.lerp(C(0x30302c),green);
  color.multiplyScalar(1-.31*rough*smooth((y-64)/28)+.17*noise(s*1.8,y*.47));
@@ -399,7 +399,7 @@ function ground(x,z){
  return -10+shoulder+2.9*fb(x*.016,z*.02)+6*sin(x*.022+z*.017)
 }
 grid(172,172,(u,v)=>{
- let x=(u-.5)*660,z=(.5-v)*660;return [V(x,ground(x,z),z),C(0x534d43).multiplyScalar(.72+rand()*.4)]
+ let x=(u-.5)*660,z=(.5-v)*660;return [V(x,ground(x,z),z),C(0x708497).multiplyScalar(.72+rand()*.4)]
 },winterMat,false);
 // Small winter crowns with individual branch systems drawn into alpha-cutout billboards.
 function treeMap(pine){
@@ -429,7 +429,7 @@ function treeMap(pine){
 const trees=[false,false,false,true,true].map(pine=>new T.MeshBasicMaterial({map:treeMap(pine),alphaTest:.34,side:T.DoubleSide}));
 const quad=new T.PlaneGeometry();
 function tree(p,h,dir=0,kind=floor(rand()*5)){
- const w=h*(.59+.32*rand()),col=C(0xffffff).multiplyScalar(.29+rand()*.51);
+ const w=h*(.47+.41*rand()),col=C(0x889db1).lerp(C(0xffecce),smooth((p.y+5)/156)*.77+.18*noise(p.x*.07,p.z*.06)).multiplyScalar(.34+rand()*.57);
  for(let i=0;i<2;i++)put(quad,col,p.clone().add(V(0,h*.47,0)),[w,h,1],[0,dir+i*PI/2,0],trees[kind])
 }
 // Keep the two reference sightlines open while filling the valley floor.
@@ -555,19 +555,24 @@ function westApproach(){
 plaza();westApproach();flush();
 for(let j=0;j<6;j++){
  let rad=442+j*82;
- grid(300,22,(u,v)=>{
+ grid(1350,18,(u,v)=>{
   let a=u*tau,r=rad+58*(1-v)+16*sin(7*a+j),x=r*sin(a),z=r*cos(a);
-  let h=37+j*14+fb(x*.008,z*.008)*37+15*sin(a*5);
-  return [V(x,-65+v*(73+h)+7*fb(x*.025+v,z*.025),z),C(0x446460).multiplyScalar(.58+.38*v+.2*noise(x*.1,z*.1))]
+  let h=21+j*17+fb(x*.008,z*.008)*37+15*sin(a*5)+fb(x*.042,z*.042)*8+3*noise(x*.3,z*.3);
+  return [V(x,-65+v*(73+h)+7*fb(x*.025+v,z*.025),z),C(0x29455c).multiplyScalar(.68+.32*v+.23*noise(x*.1,z*.1)).lerp(C(0xb8cdd6),.64*pow(1-v,1.8))]
  },lam(0xffffff,{vertexColors:true,side:T.DoubleSide}),false)
 }
 const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{
- high:{value:C(0x5b9aac)},low:{value:C(0xffd6a3)},solar:{value:V(-.68,.34,-.56).normalize()},night:{value:0}
+ strata:{value:stoneMap},high:{value:C(0x5b9aac)},low:{value:C(0xffd6a3)},solar:{value:V(-.68,.34,-.56).normalize()},night:{value:0}
 },vertexShader:`varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-fragmentShader:`varying vec3 dir;uniform vec3 high,low,solar;uniform float night;
+fragmentShader:`varying vec3 dir;uniform vec3 high,low,solar;uniform float night;uniform sampler2D strata;
 void main(){vec3 v=normalize(dir);float g=max(dot(v,solar),0.);
-vec3 c=mix(low,high,smoothstep(-.16,.36,v.y));
-c+=mix(vec3(1.,.57,.2),vec3(.4,.6,.9),night)*(pow(g,10.)*.42+pow(g,200.)*.56+smoothstep(.99942,.99955,g)*2.);
+vec3 c=mix(low,high,smoothstep(.01,.34,v.y));
+float radius=length(v-solar);
+vec2 uv=v.xz/(max(v.y,.001)+.085);
+float wisps=texture2D(strata,vec2(.5,.24)+uv*vec2(.047,.15)).r;
+c=mix(c,vec3(1.,.89,.74),.22*(1.-night)*smoothstep(.59,.94,wisps)*smoothstep(.01,.14,v.y));
+c+=mix(vec3(1.,.52,.16),vec3(.24,.48,.87),night)*(.45*exp(-radius*9.)+.45*exp(-radius*34.));
+c+=mix(vec3(1.,.57,.2),vec3(.4,.6,.9),night)*(pow(g,18.)*.19+pow(g,200.)*.21+smoothstep(.99976,.9998,g)*2.);
 float star=fract(sin(dot(floor(v*650.),vec3(13.7,83.9,65.4)))*43512.);
 c+=night*step(.9987,star)*smoothstep(.06,.39,v.y)*.8;
 gl_FragColor=vec4(c,1.);
@@ -587,6 +592,31 @@ for(let i=0;i<95;i++){
  let o=new T.Sprite(new T.SpriteMaterial({map:vapor,transparent:true,opacity:i<22?.13:.48,depthWrite:false,fog:false}));
  o.position.set(sin(a)*r,i<22?rand()*16-10:rand()*115,r*cos(a));o.scale.set(r*1.25,r*.18,1);o.userData.x=o.position.x;scene.add(o);mist.push(o)
 }
+// Billows between foothills and cliff, with gaps along the central sightline.
+for(let j=0;j<36;j++){
+ const a=tau*j/36,r=145+58*noise(j,3);
+ const o=new T.Sprite(new T.SpriteMaterial({map:vapor,transparent:true,opacity:.49,depthWrite:false,fog:false}));
+ o.position.set(r*sin(a),14+13*noise(j,6)-10*cos(a),r*cos(a));
+ o.scale.set(170,31+8*noise(j,13),1);o.userData.x=o.position.x;
+ scene.add(o);mist.push(o)
+}
+// Snowfall in a camera-centred volume; particle positions remain in world space during travel.
+const flakes=new T.BufferGeometry();
+const flakePositions=Float32Array.from({length:27600},()=>rand()*100-50);
+flakes.setAttribute('position',new T.BufferAttribute(flakePositions,3));
+const snowField=new T.Points(flakes,new T.ShaderMaterial({
+ uniforms:{clock:{value:0}},transparent:true,depthWrite:false,
+ vertexShader:`uniform float clock;varying float fade;
+ void main(){
+ vec3 p=position+vec3(clock*.63+sin(position.y+clock),-clock*(1.2+.48*sin(position.x)),.3*cos(position.z+clock));
+ p=mod(p-cameraPosition+50.,100.)-50.;
+ vec4 eye=viewMatrix*vec4(cameraPosition+p,1.);
+ fade=.76*smoothstep(1.,6.,-eye.z)*(1.-smoothstep(30.,49.,length(p)));
+ gl_PointSize=clamp(43./max(1.,-eye.z),1.,5.);
+ gl_Position=projectionMatrix*eye;}`,
+ fragmentShader:`varying float fade;void main(){gl_FragColor=vec4(1.,.98,.94,fade*(1.-smoothstep(.08,.5,length(gl_PointCoord-.5))));}`
+}));
+snowField.frustumCulled=false;scene.add(snowField);
 const birds=[];
 for(let i=0;i<12;i++){
  let body=new T.Group(),wings=[];
@@ -597,7 +627,7 @@ for(let i=0;i<12;i++){
  scene.add(body);birds.push({body,wings})
 }
 function animateWorld(t){
- sky.position.copy(camera.position);
+ sky.position.copy(camera.position);snowField.material.uniforms.clock.value=t;
  mist.forEach((o,i)=>{o.position.x=o.userData.x+24*sin(t*.028+i);o.material.color.copy(scene.fog.color)});
  birds.forEach(({body,wings},i)=>{
   let a=t*.084+i*.087+1.65;body.position.set(104*cos(a),81+8*sin(a*3)+4*sin(i*37),78*sin(a)+sin(i*13)*6);

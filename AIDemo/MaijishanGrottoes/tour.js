@@ -116,11 +116,14 @@ function move(dt){
 }
 addEventListener('resize',()=>{if(!transition&&selected>=0)fly(progress)});
 const times=[
- ['初雪',0xe1edf7,0xd2e0eb,0xcedbe9,0xffede1,2.1,0xe2efff,0xd1c6be,1.48,.00086,[.1,.95,-1]],
+ ['初雪',0x5282a7,0xffdeba,0xb9cedc,0xffce90,3.55,0xb9d8ff,0x8f99b3,1.28,.00115,[-.415,.127,-1]],
  ['晴昼',0x2c739a,0xd7e7e3,0xb5ced0,0xfff3da,2.45,0xd5ecff,0xffe2c4,1.62,.0021,[.64,.74,-1]],
- ['夕照',0x655882,0xffae72,0xe9a37c,0xffad6a,3.2,0xe9cbed,0xbc7970,1.02,.00345,[-.15,.125,-1]],
- ['月夜',0x08172f,0x436480,0x2c4762,0x90b9ff,1.07,0x899fce,0x4c4f74,.64,.0039,[.04,.21,-1]]
+ ['夕照',0x655882,0xffae72,0xe9a37c,0xffad6a,3.2,0xe9cbed,0xbc7970,1.02,.00345,[.336,.126,-1]],
+ ['月夜',0x08172f,0x436480,0x2c4762,0x90b9ff,1.07,0x899fce,0x4c4f74,.64,.0039,[.32,.18,-1]]
 ];
+// Low reflected light on the shaded east face at sunrise.
+const bounce=new T.DirectionalLight(0xffdfb4,.84);
+bounce.position.set(146,48,114);scene.add(bounce);
 let season=0;
 const lights=[];
 for(let x of [-66,-40,-10,14,43,76,53]){
@@ -128,11 +131,11 @@ for(let x of [-66,-40,-10,14,43,76,53]){
  spot.position.copy(frame(x,x===53?48:x===76?53:70,x===53?14:8));scene.add(spot);lights.push(spot)
 }
 function light(i){
- season=i;const [name,high,low,fog,key,power,upper,lower,fill,density,s]=times[i],uniforms=skyMat.uniforms;
+ season=i;bounce.intensity=i===0?.92:0;snowField.visible=i===0;const [name,high,low,fog,key,power,upper,lower,fill,density,s]=times[i],uniforms=skyMat.uniforms;
  uniforms.high.value.set(high);uniforms.low.value.set(low);uniforms.solar.value.set(...s).normalize();uniforms.night.value=+(i===3);
  scene.fog.color.set(fog);scene.fog.density=density;sun.color.set(key);sun.intensity=power;
  hemi.color.set(upper);hemi.groundColor.set(lower);hemi.intensity=fill;
- sun.position.set(...[[-30,222,167],[82,250,121],[188,105,128],[-90,204,155]][i]);
+ sun.position.set(...[[-189,177,126],[82,250,121],[188,105,128],[-90,204,155]][i]);
  renderer.shadowMap.needsUpdate=true;
  lights.forEach((l,j)=>{l.visible=i>=2;l.intensity=(j===6?116:34)*[0,0,.28,1][i]});
  $('light').innerHTML=icon(i===3?'<path d="M20 14a9 9 0 0 1-10-11 9 9 0 1 0 10 11Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>')+name
